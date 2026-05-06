@@ -1,0 +1,352 @@
+:root {
+  /* Variables principales para cambiar colores, sombra y bordes desde un solo lugar. */
+  --color-fondo: #f7f8f5;
+  --color-superficie: #ffffff;
+  --color-texto: #202522;
+  --color-texto-suave: #5b655e;
+  --color-principal: #146c5f;
+  --color-principal-oscuro: #0f4f47;
+  --color-acento: #d48b2a;
+  --color-borde: #dfe5df;
+  --sombra: 0 14px 30px rgba(24, 41, 34, 0.12);
+  --radio: 8px;
+}
+
+/* Base general del sitio. */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Barra de navegacion fija al hacer scroll. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.navbar {
+  width: min(1120px, calc(100% - 32px));
+  min-height: 68px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  font-weight: 800;
+  color: var(--color-principal-oscuro);
+}
+
+.nav-links {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  list-style: none;
+  font-weight: 700;
+}
+
+.nav-links a {
+  padding: 8px 4px;
+  color: var(--color-texto-suave);
+}
+
+.nav-links a:hover,
+.nav-links a:focus {
+  color: var(--color-principal);
+}
+
+/* Portada principal  */
+.hero {
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(rgba(11, 28, 25, 0.52), rgba(11, 28, 25, 0.48)),
+    url("qplace4_road.jpg") center/cover;
+  color: #ffffff;
+}
+
+.hero-content {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.hero h1 {
+  max-width: 760px;
+  margin: 0 0 16px;
+  font-size: clamp(2.4rem, 7vw, 5rem);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.hero p {
+  max-width: 580px;
+  margin: 0 0 28px;
+  font-size: 1.15rem;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--color-acento);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* Bloques reutilizables para separar las secciones principales. */
+.section {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 72px 0;
+}
+
+.section-alt {
+  width: 100%;
+  background: #eef4f0;
+}
+
+.section-alt > .section-heading,
+.section-alt > .services-grid,
+.section-alt > .contact-form {
+  width: min(1120px, calc(100% - 32px));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-heading {
+  margin-bottom: 30px;
+}
+
+.section-heading h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+.section-heading p:last-child {
+  max-width: 720px;
+  margin: 0;
+  color: var(--color-texto-suave);
+}
+
+/* Tarjetas del equipo y de los servicios. */
+.members-grid,
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.member-card,
+.service-card {
+  overflow: hidden;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+}
+
+.member-card {
+  padding: 18px;
+}
+
+.member-photo {
+  height: 210px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px dashed #aab8ad;
+  border-radius: var(--radio);
+  background: #ffffff;
+  color: var(--color-texto-suave);
+  font-weight: 700;
+  text-align: center;
+}
+
+.member-photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: left center;
+}
+
+.member-card h3,
+.service-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.2rem;
+}
+
+.member-card p,
+.service-card p {
+  margin: 6px 0;
+  color: var(--color-texto-suave);
+}
+
+.service-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.service-body {
+  padding: 18px;
+}
+
+.service-price {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--color-principal-oscuro);
+  font-weight: 800;
+}
+
+/* Mapa embebido de Google Maps. */
+.map-container {
+  overflow: hidden;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 380px;
+  display: block;
+  border: 0;
+}
+
+/* Formulario de contacto y estados de validacion. */
+.contact-form {
+  padding: 24px;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: var(--color-texto);
+  font-weight: 700;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #b8c5bd;
+  border-radius: var(--radio);
+  font: inherit;
+  color: var(--color-texto);
+  background: #ffffff;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  outline: 3px solid rgba(20, 108, 95, 0.18);
+  border-color: var(--color-principal);
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.primary-button,
+.secondary-button {
+  min-height: 44px;
+  padding: 11px 18px;
+  border-radius: var(--radio);
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-principal);
+  color: #ffffff;
+}
+
+.primary-button:hover,
+.primary-button:focus {
+  background: var(--color-principal-oscuro);
+}
+
+.secondary-button {
+  background: #ffffff;
+  color: var(--color-principal-oscuro);
+  border-color: var(--color-principal);
+}
+
+.form-message {
+  min-height: 26px;
+  margin-top: 16px;
+  font-weight: 700;
+}
+
+.form-message.error {
+  color: #b3261e;
+}
+
+.form-message.success {
+  color: var(--color-principal-oscuro);
+}
+
+.site-footer {
+  padding: 28px 16px;
+  text-align: center;
+  color: #ffffff;
+  background: #16231f;
+}

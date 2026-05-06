@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turismo Extremo Sur</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Estilos básicos para los mensajes de error/éxito del formulario */
+    .form-message.error { color: #dc3545; font-weight: bold; margin-bottom: 10px; }
+    .form-message.exito { color: #28a745; font-weight: bold; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <!-- Barra superior con navegación interna de la página. -->
+  <header class="site-header">
+    <nav class="navbar">
+      <a class="brand" href="#inicio">Turismo Extremo Sur</a>
+      <ul class="nav-links">
+        <li><a href="#quienes-somos">¿Quiénes somos?</a></li>
+        <li><a href="#servicios">Nuestros servicios</a></li>
+        <li><a href="#contacto">Contáctanos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <!-- Portada principal -->
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Punta Arenas, Chile</p>
+        <h1>Turismo Extremo Sur</h1>
+        <p>Experiencias de caminata y aventura en paisajes del extremo sur.</p>
+        <a class="primary-button" href="#servicios">Ver servicios</a>
+      </div>
+    </section>
+
+    <!-- Sección Quiénes Somos con tus datos personales -->
+    <section id="quienes-somos" class="section">
+      <div class="section-heading">
+        <p class="eyebrow">Equipo</p>
+        <h2>¿Quiénes somos?</h2>
+        <p>Turismo Extremo Sur realiza viajes a caballo y caminatas a diferentes lugares en Punta Arenas.</p>
+      </div>
+
+      <div class="members-grid">
+        <article class="member-card">
+          <div class="member-photo">
+            <!-- Asegúrate de tener una foto tuya aquí si la pauta lo exige, o mantén el paisaje -->
+            <img src="qplace3_laguna_parrillar.png" alt="Maximiliano Beiza y Alexander Pinto en Laguna Parrillar">
+          </div>
+          <!-- CORRECCIÓN AQUÍ: Uso de <br> para separar los nombres correctamente -->
+          <h3>Maximiliano Beiza<br>Alexander Pinto</h3>
+          <p><strong>Rol:</strong> Desarrollador Web / Estudiante</p>
+          <p><strong>Carrera:</strong> Ingeniería en Ciberseguridad</p>
+          <p><strong>Sede:</strong> INACAP Valparaíso</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sección donde JavaScript inserta las tarjetas de servicios. -->
+    <section id="servicios" class="section section-alt">
+      <div class="section-heading">
+        <p class="eyebrow">Aventuras</p>
+        <h2>Nuestros servicios</h2>
+        <p>Experiencias de caminata y aventura en paisajes del extremo sur.</p>
+      </div>
+      <!-- Aquí el JS inyectará los arreglos -->
+      <div id="contenedor-servicios" class="services-grid"></div>
+    </section>
+
+    <!-- Mapa de ubicación -->
+    <section id="ubicacion" class="section">
+      <div class="section-heading">
+        <p class="eyebrow">Ubicación</p>
+        <h2>Encuéntranos en Punta Arenas</h2>
+      </div>
+      <div class="map-container">
+        <iframe
+          title="Mapa de Punta Arenas"
+          src="https://www.google.com/maps?q=Punta%20Arenas%2C%20Chile&output=embed"
+          width="100%" height="400" style="border:0;"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- Formulario -->
+    <section id="contacto" class="section section-alt">
+      <div class="section-heading">
+        <p class="eyebrow">Contacto</p>
+        <h2>Contáctanos</h2>
+        <p>Completa el formulario para enviar tu consulta.</p>
+      </div>
+
+      <form id="formulario-contacto" class="contact-form" novalidate>
+        <div class="form-grid">
+          <label>
+            Nombre
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre">
+          </label>
+
+          <label>
+            Celular
+            <input type="tel" id="celular" name="celular" placeholder="Solo números">
+          </label>
+
+          <label>
+            Email
+            <input type="email" id="email" name="email" placeholder="correo@ejemplo.com">
+          </label>
+
+          <label>
+            País
+            <input type="text" id="pais" name="pais" placeholder="Tu país">
+          </label>
+
+          <label>
+            Ciudad
+            <input type="text" id="ciudad" name="ciudad" placeholder="Tu ciudad">
+          </label>
+
+          <label class="full-width">
+            Consulta
+            <textarea id="consulta" name="consulta" rows="5" placeholder="Escribe tu consulta"></textarea>
+          </label>
+        </div>
+
+        <div id="mensaje-formulario" class="form-message" aria-live="polite"></div>
+
+        <div class="form-actions">
+          <button type="submit" class="primary-button">Enviar consulta</button>
+          <button type="button" class="secondary-button" onclick="limpiarFormulario()">Limpiar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Turismo Extremo Sur - Todos los derechos reservados. © 2026</p>
+  </footer>
+
+  <!-- Archivo JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
